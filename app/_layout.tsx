@@ -79,6 +79,7 @@ function Navigation() {
           name="budget-form"
           options={{ title: 'Limite mensal', presentation: 'modal' }}
         />
+        <Stack.Screen name="admin" options={{ title: 'Painel admin' }} />
       </Stack>
     </View>
   );

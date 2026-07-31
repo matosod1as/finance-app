@@ -1,6 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
-import { Slot, Tabs } from 'expo-router';
+import { Slot, Tabs, useRouter } from 'expo-router';
 import { Pressable, StyleSheet, View } from 'react-native';
+import { isAdmin } from '../../src/auth/admin';
 import { useAuth } from '../../src/auth/AuthContext';
 import { Sidebar } from '../../src/components/Sidebar';
 import { useResponsive } from '../../src/hooks/useResponsive';
@@ -38,7 +39,7 @@ export default function TabsLayout() {
           title: 'Finanças',
           tabBarLabel: 'Início',
           tabBarIcon: ({ color, size }) => <Ionicons name="home" size={size} color={color} />,
-          headerRight: () => <SignOutButton />,
+          headerRight: () => <HeaderActions />,
         }}
       />
       <Tabs.Screen
@@ -69,14 +70,22 @@ export default function TabsLayout() {
   );
 }
 
-function SignOutButton() {
+function HeaderActions() {
   const { colors } = useTheme();
-  const { signOut } = useAuth();
+  const { user, signOut } = useAuth();
+  const router = useRouter();
 
   return (
-    <Pressable onPress={() => signOut()} hitSlop={12} style={{ marginRight: 16 }}>
-      <Ionicons name="log-out-outline" size={22} color={colors.textSecondary} />
-    </Pressable>
+    <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+      {isAdmin(user) && (
+        <Pressable onPress={() => router.push('/admin')} hitSlop={12} style={{ marginRight: 16 }}>
+          <Ionicons name="shield-checkmark-outline" size={22} color={colors.textSecondary} />
+        </Pressable>
+      )}
+      <Pressable onPress={() => signOut()} hitSlop={12} style={{ marginRight: 16 }}>
+        <Ionicons name="log-out-outline" size={22} color={colors.textSecondary} />
+      </Pressable>
+    </View>
   );
 }
 

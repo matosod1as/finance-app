@@ -1,22 +1,26 @@
 import { Ionicons } from '@expo/vector-icons';
 import { usePathname, useRouter } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { isAdmin } from '../auth/admin';
 import { useAuth } from '../auth/AuthContext';
 import { useTheme } from '../theme/ThemeContext';
 import { cardShadow } from '../theme/shadow';
 
-const NAV_ITEMS = [
+const BASE_NAV_ITEMS = [
   { href: '/', label: 'Início', icon: 'home' as const },
   { href: '/transactions', label: 'Extrato', icon: 'receipt' as const },
   { href: '/budget', label: 'Orçamento', icon: 'pie-chart' as const },
   { href: '/reports', label: 'Relatórios', icon: 'bar-chart' as const },
 ];
 
+const ADMIN_NAV_ITEM = { href: '/admin', label: 'Painel admin', icon: 'shield-checkmark' as const };
+
 export function Sidebar() {
   const { colors, radius } = useTheme();
   const pathname = usePathname();
   const router = useRouter();
   const { user, signOut } = useAuth();
+  const navItems = isAdmin(user) ? [...BASE_NAV_ITEMS, ADMIN_NAV_ITEM] : BASE_NAV_ITEMS;
 
   return (
     <View
@@ -41,7 +45,7 @@ export function Sidebar() {
       </Pressable>
 
       <View style={styles.nav}>
-        {NAV_ITEMS.map((item) => {
+        {navItems.map((item) => {
           const isActive = item.href === '/' ? pathname === '/' : pathname.startsWith(item.href);
           return (
             <Pressable
