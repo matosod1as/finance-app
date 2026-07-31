@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import {
   ActivityIndicator,
   KeyboardAvoidingView,
@@ -25,6 +25,8 @@ export default function SignupScreen() {
   const [confirmPassword, setConfirmPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const passwordRef = useRef<TextInput>(null);
+  const confirmPasswordRef = useRef<TextInput>(null);
 
   async function handleSubmit() {
     if (!email || !password) {
@@ -74,10 +76,14 @@ export default function SignupScreen() {
           autoCapitalize="none"
           keyboardType="email-address"
           textContentType="emailAddress"
+          returnKeyType="next"
+          blurOnSubmit={false}
+          onSubmitEditing={() => passwordRef.current?.focus()}
         />
 
         <Text style={[styles.label, { color: colors.textSecondary }]}>Senha</Text>
         <TextInput
+          ref={passwordRef}
           style={[styles.input, { backgroundColor: colors.card, borderRadius: radius.lg, color: colors.textPrimary }]}
           value={password}
           onChangeText={setPassword}
@@ -85,10 +91,14 @@ export default function SignupScreen() {
           placeholderTextColor={colors.textMuted}
           secureTextEntry
           textContentType="newPassword"
+          returnKeyType="next"
+          blurOnSubmit={false}
+          onSubmitEditing={() => confirmPasswordRef.current?.focus()}
         />
 
         <Text style={[styles.label, { color: colors.textSecondary }]}>Confirme a senha</Text>
         <TextInput
+          ref={confirmPasswordRef}
           style={[styles.input, { backgroundColor: colors.card, borderRadius: radius.lg, color: colors.textPrimary }]}
           value={confirmPassword}
           onChangeText={setConfirmPassword}
@@ -96,6 +106,8 @@ export default function SignupScreen() {
           placeholderTextColor={colors.textMuted}
           secureTextEntry
           textContentType="newPassword"
+          returnKeyType="go"
+          onSubmitEditing={handleSubmit}
         />
 
         {!!error && <Text style={[styles.error, { color: colors.expense }]}>{error}</Text>}
