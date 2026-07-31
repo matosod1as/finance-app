@@ -1,8 +1,8 @@
-import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { useRef, useState } from 'react';
 import {
   ActivityIndicator,
+  Image,
   KeyboardAvoidingView,
   Platform,
   Pressable,
@@ -58,9 +58,7 @@ export default function SignupScreen() {
         contentContainerStyle={styles.content}
         keyboardShouldPersistTaps="handled"
       >
-        <View style={[styles.iconWrap, { backgroundColor: colors.cardNeutral }]}>
-          <Ionicons name="sparkles" size={30} color={colors.accent} />
-        </View>
+        <Image source={require('../../assets/icon.png')} style={styles.logo} />
         <Text style={[styles.title, { color: colors.textPrimary }]}>Vamos começar</Text>
         <Text style={[styles.subtitle, { color: colors.textSecondary }]}>
           Cria sua conta pra guardar seus lançamentos com segurança e acessar de qualquer lugar.
@@ -146,12 +144,10 @@ const styles = StyleSheet.create({
     paddingTop: 80,
     alignItems: 'center',
   },
-  iconWrap: {
+  logo: {
     width: 64,
     height: 64,
-    borderRadius: 32,
-    alignItems: 'center',
-    justifyContent: 'center',
+    borderRadius: 18,
     marginBottom: 20,
   },
   title: {

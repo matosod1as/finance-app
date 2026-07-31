@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { usePathname, useRouter } from 'expo-router';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 import { isAdmin } from '../auth/admin';
 import { useAuth } from '../auth/AuthContext';
 import { useTheme } from '../theme/ThemeContext';
@@ -30,9 +30,7 @@ export function Sidebar() {
       ]}
     >
       <View style={styles.brand}>
-        <View style={[styles.brandIcon, { backgroundColor: colors.cardIncome }]}>
-          <Ionicons name="leaf" size={20} color={colors.income} />
-        </View>
+        <Image source={require('../../assets/icon.png')} style={styles.brandIcon} />
         <Text style={[styles.brandText, { color: colors.textPrimary }]}>Finanças</Text>
       </View>
 
@@ -107,9 +105,7 @@ const styles = StyleSheet.create({
   brandIcon: {
     width: 36,
     height: 36,
-    borderRadius: 18,
-    alignItems: 'center',
-    justifyContent: 'center',
+    borderRadius: 10,
     marginRight: 10,
   },
   brandText: {

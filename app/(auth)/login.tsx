@@ -1,8 +1,8 @@
-import { Ionicons } from '@expo/vector-icons';
-import { Link, useRouter } from 'expo-router';
+import { useRouter } from 'expo-router';
 import { useRef, useState } from 'react';
 import {
   ActivityIndicator,
+  Image,
   KeyboardAvoidingView,
   Platform,
   Pressable,
@@ -48,9 +48,7 @@ export default function LoginScreen() {
         contentContainerStyle={styles.content}
         keyboardShouldPersistTaps="handled"
       >
-        <View style={[styles.iconWrap, { backgroundColor: colors.cardIncome }]}>
-          <Ionicons name="leaf" size={32} color={colors.income} />
-        </View>
+        <Image source={require('../../assets/icon.png')} style={styles.logo} />
         <Text style={[styles.title, { color: colors.textPrimary }]}>Que bom te ver de novo</Text>
         <Text style={[styles.subtitle, { color: colors.textSecondary }]}>
           Entra com seu email e senha pra continuar de onde parou.
@@ -121,12 +119,10 @@ const styles = StyleSheet.create({
     paddingTop: 80,
     alignItems: 'center',
   },
-  iconWrap: {
+  logo: {
     width: 64,
     height: 64,
-    borderRadius: 32,
-    alignItems: 'center',
-    justifyContent: 'center',
+    borderRadius: 18,
     marginBottom: 20,
   },
   title: {
