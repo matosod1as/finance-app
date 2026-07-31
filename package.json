@@ -31,9 +31,7 @@
     "start": "expo start",
     "android": "expo start --android",
     "ios": "expo start --ios",
-    "web": "expo start --web",
-    "publish-cloudflare": "npx expo export -p web && npx wrangler pages deploy dist --project-name=finance-app",
-    "publish-netlify": "npx expo export -p web && npx netlify-cli deploy --prod --dir=dist"
+    "web": "expo start --web"
   },
   "private": true
 }
