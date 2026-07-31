@@ -66,63 +66,65 @@ export default function SignupScreen() {
           Cria sua conta pra guardar seus lançamentos com segurança e acessar de qualquer lugar.
         </Text>
 
-        <Text style={[styles.label, { color: colors.textSecondary }]}>Email</Text>
-        <TextInput
-          style={[styles.input, { backgroundColor: colors.card, borderRadius: radius.lg, color: colors.textPrimary }]}
-          value={email}
-          onChangeText={setEmail}
-          placeholder="voce@email.com"
-          placeholderTextColor={colors.textMuted}
-          autoCapitalize="none"
-          keyboardType="email-address"
-          textContentType="emailAddress"
-          returnKeyType="next"
-          blurOnSubmit={false}
-          onSubmitEditing={() => passwordRef.current?.focus()}
-        />
+        <View style={styles.form}>
+          <Text style={[styles.label, { color: colors.textSecondary }]}>Email</Text>
+          <TextInput
+            style={[styles.input, { backgroundColor: colors.card, borderRadius: radius.lg, color: colors.textPrimary }]}
+            value={email}
+            onChangeText={setEmail}
+            placeholder="voce@email.com"
+            placeholderTextColor={colors.textMuted}
+            autoCapitalize="none"
+            keyboardType="email-address"
+            textContentType="emailAddress"
+            returnKeyType="next"
+            blurOnSubmit={false}
+            onSubmitEditing={() => passwordRef.current?.focus()}
+          />
 
-        <Text style={[styles.label, { color: colors.textSecondary }]}>Senha</Text>
-        <TextInput
-          ref={passwordRef}
-          style={[styles.input, { backgroundColor: colors.card, borderRadius: radius.lg, color: colors.textPrimary }]}
-          value={password}
-          onChangeText={setPassword}
-          placeholder="Pelo menos 6 caracteres"
-          placeholderTextColor={colors.textMuted}
-          secureTextEntry
-          textContentType="newPassword"
-          returnKeyType="next"
-          blurOnSubmit={false}
-          onSubmitEditing={() => confirmPasswordRef.current?.focus()}
-        />
+          <Text style={[styles.label, { color: colors.textSecondary }]}>Senha</Text>
+          <TextInput
+            ref={passwordRef}
+            style={[styles.input, { backgroundColor: colors.card, borderRadius: radius.lg, color: colors.textPrimary }]}
+            value={password}
+            onChangeText={setPassword}
+            placeholder="Pelo menos 6 caracteres"
+            placeholderTextColor={colors.textMuted}
+            secureTextEntry
+            textContentType="newPassword"
+            returnKeyType="next"
+            blurOnSubmit={false}
+            onSubmitEditing={() => confirmPasswordRef.current?.focus()}
+          />
 
-        <Text style={[styles.label, { color: colors.textSecondary }]}>Confirme a senha</Text>
-        <TextInput
-          ref={confirmPasswordRef}
-          style={[styles.input, { backgroundColor: colors.card, borderRadius: radius.lg, color: colors.textPrimary }]}
-          value={confirmPassword}
-          onChangeText={setConfirmPassword}
-          placeholder="Repete a senha"
-          placeholderTextColor={colors.textMuted}
-          secureTextEntry
-          textContentType="newPassword"
-          returnKeyType="go"
-          onSubmitEditing={handleSubmit}
-        />
+          <Text style={[styles.label, { color: colors.textSecondary }]}>Confirme a senha</Text>
+          <TextInput
+            ref={confirmPasswordRef}
+            style={[styles.input, { backgroundColor: colors.card, borderRadius: radius.lg, color: colors.textPrimary }]}
+            value={confirmPassword}
+            onChangeText={setConfirmPassword}
+            placeholder="Repete a senha"
+            placeholderTextColor={colors.textMuted}
+            secureTextEntry
+            textContentType="newPassword"
+            returnKeyType="go"
+            onSubmitEditing={handleSubmit}
+          />
 
-        {!!error && <Text style={[styles.error, { color: colors.expense }]}>{error}</Text>}
+          {!!error && <Text style={[styles.error, { color: colors.expense }]}>{error}</Text>}
 
-        <Pressable
-          style={[styles.button, { backgroundColor: colors.accent, borderRadius: radius.xl }]}
-          onPress={handleSubmit}
-          disabled={loading}
-        >
-          {loading ? (
-            <ActivityIndicator color={colors.accentText} />
-          ) : (
-            <Text style={[styles.buttonText, { color: colors.accentText }]}>Criar conta</Text>
-          )}
-        </Pressable>
+          <Pressable
+            style={[styles.button, { backgroundColor: colors.accent, borderRadius: radius.xl }]}
+            onPress={handleSubmit}
+            disabled={loading}
+          >
+            {loading ? (
+              <ActivityIndicator color={colors.accentText} />
+            ) : (
+              <Text style={[styles.buttonText, { color: colors.accentText }]}>Criar conta</Text>
+            )}
+          </Pressable>
+        </View>
 
         <Pressable style={styles.link} onPress={() => router.back()}>
           <Text style={[styles.linkText, { color: colors.textSecondary }]}>
@@ -165,19 +167,24 @@ const styles = StyleSheet.create({
     marginBottom: 32,
     paddingHorizontal: 12,
   },
+  form: {
+    width: '100%',
+    maxWidth: 320,
+    alignSelf: 'center',
+  },
   label: {
     alignSelf: 'flex-start',
     fontFamily: 'Nunito_600SemiBold',
     fontSize: 13,
-    marginBottom: 8,
-    marginTop: 12,
+    marginBottom: 6,
+    marginTop: 10,
   },
   input: {
     width: '100%',
-    paddingHorizontal: 18,
-    paddingVertical: 14,
+    paddingHorizontal: 16,
+    paddingVertical: 11,
     fontFamily: 'Nunito_600SemiBold',
-    fontSize: 15,
+    fontSize: 14,
   },
   error: {
     width: '100%',
@@ -188,9 +195,9 @@ const styles = StyleSheet.create({
   },
   button: {
     width: '100%',
-    paddingVertical: 18,
+    paddingVertical: 15,
     alignItems: 'center',
-    marginTop: 28,
+    marginTop: 24,
   },
   buttonText: {
     fontFamily: 'Nunito_700Bold',
