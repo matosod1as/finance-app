@@ -10,6 +10,7 @@ import { useEffect } from 'react';
 import { ActivityIndicator, useColorScheme, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { AuthProvider, useAuth } from '../src/auth/AuthContext';
+import { AlertHost } from '../src/components/AlertHost';
 import { OfflineNotice } from '../src/components/OfflineNotice';
 import { darkPalette, lightPalette } from '../src/theme/palette';
 import { ThemeProvider, useTheme } from '../src/theme/ThemeContext';
@@ -81,6 +82,7 @@ function Navigation() {
         />
         <Stack.Screen name="admin" options={{ title: 'Painel admin' }} />
       </Stack>
+      <AlertHost />
     </View>
   );
 }

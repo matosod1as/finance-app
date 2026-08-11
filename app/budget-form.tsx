@@ -1,10 +1,11 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useLocalSearchParams, useNavigation, useRouter } from 'expo-router';
 import { useEffect, useLayoutEffect, useState } from 'react';
-import { Alert, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { getCategoryInfo } from '../src/constants/categories';
 import { getBudgets, removeBudget, setBudget } from '../src/db/budgets';
 import { useTheme } from '../src/theme/ThemeContext';
+import { showAlert } from '../src/utils/alert';
 
 export default function BudgetForm() {
   const router = useRouter();
@@ -36,7 +37,7 @@ export default function BudgetForm() {
   async function handleSave() {
     const value = parseFloat(limitText.replace(',', '.'));
     if (!value || value <= 0) {
-      Alert.alert('Faltou o valor', 'Me conta qual seria um combinado razoável pra essa categoria.');
+      showAlert('Faltou o valor', 'Me conta qual seria um combinado razoável pra essa categoria.');
       return;
     }
     await setBudget(category, value);

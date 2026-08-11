@@ -2,7 +2,6 @@ import { Ionicons } from '@expo/vector-icons';
 import { useLocalSearchParams, useNavigation, useRouter } from 'expo-router';
 import { useEffect, useLayoutEffect, useState } from 'react';
 import {
-  Alert,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -19,6 +18,7 @@ import {
   updateTransaction,
 } from '../src/db/transactions';
 import type { TransactionType } from '../src/types';
+import { showAlert } from '../src/utils/alert';
 import { todayIso } from '../src/utils/format';
 
 export default function TransactionForm() {
@@ -65,15 +65,15 @@ export default function TransactionForm() {
   async function handleSave() {
     const amount = parseFloat(amountText.replace(',', '.'));
     if (!amount || amount <= 0) {
-      Alert.alert('Faltou o valor', 'Me conta quanto foi esse lançamento.');
+      showAlert('Faltou o valor', 'Me conta quanto foi esse lançamento.');
       return;
     }
     if (!category) {
-      Alert.alert('Faltou a categoria', 'Escolhe uma categoria pra gente organizar certinho.');
+      showAlert('Faltou a categoria', 'Escolhe uma categoria pra gente organizar certinho.');
       return;
     }
     if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
-      Alert.alert('Data incompleta', 'Use o formato AAAA-MM-DD, ou toque em "Hoje".');
+      showAlert('Data incompleta', 'Use o formato AAAA-MM-DD, ou toque em "Hoje".');
       return;
     }
 
@@ -88,7 +88,7 @@ export default function TransactionForm() {
 
   function handleDelete() {
     if (!id) return;
-    Alert.alert('Remover este lançamento?', 'Você pode desfazer criando ele de novo depois, se precisar.', [
+    showAlert('Remover este lançamento?', 'Você pode desfazer criando ele de novo depois, se precisar.', [
       { text: 'Cancelar', style: 'cancel' },
       {
         text: 'Remover',

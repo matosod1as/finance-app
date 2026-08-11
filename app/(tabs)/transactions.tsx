@@ -1,6 +1,6 @@
 import { useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useState } from 'react';
-import { Alert, FlatList, StyleSheet, View } from 'react-native';
+import { FlatList, StyleSheet, View } from 'react-native';
 import { EmptyState } from '../../src/components/EmptyState';
 import { MonthSelector } from '../../src/components/MonthSelector';
 import { TransactionItem } from '../../src/components/TransactionItem';
@@ -8,6 +8,7 @@ import { useWebRefocus } from '../../src/hooks/useWebRefocus';
 import { useTheme } from '../../src/theme/ThemeContext';
 import { deleteTransaction, getTransactionsByMonth } from '../../src/db/transactions';
 import type { Transaction } from '../../src/types';
+import { showAlert } from '../../src/utils/alert';
 
 export default function TransactionsScreen() {
   const router = useRouter();
@@ -49,7 +50,7 @@ export default function TransactionsScreen() {
   }
 
   function handlePress(item: Transaction) {
-    Alert.alert(item.category, 'O que você gostaria de fazer com esse lançamento?', [
+    showAlert(item.category, 'O que você gostaria de fazer com esse lançamento?', [
       { text: 'Cancelar', style: 'cancel' },
       {
         text: 'Editar',
